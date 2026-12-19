@@ -1,0 +1,145 @@
+html:has(dialog[open]) { overflow: hidden }
+dialog {
+  --pad: clamp(22px, 3vw, 38px);
+  padding: 0;
+  border: none;
+  max-width: 100%;
+  color: var(--ink);
+  background: var(--cream);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #23180f61; backdrop-filter: blur(3px) }
+.drawer { width: 476px; height: 100dvh; margin: 0 0 0 auto; max-height: none }
+.drawer[open] { animation: slide-in .32s ease }
+@keyframes slide-in {
+  from { transform: translateX(100%) }
+  to { transform: translateX(0) }
+}
+.panel-frame { display: flex; flex-direction: column; min-height: 100% }
+.panel-head {
+  display: flex;
+  align-items: center;
+  padding: 24px var(--pad);
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.panel-head h2 { font-size: 39px }
+.panel-head .close { margin-left: auto; margin-right: -10px }
+.panel-body:not([hidden]) { flex: 1; display: flex; flex-direction: column }
+.pad { padding: 8px var(--pad) 30px }
+dialog p:not(.eyebrow) { font-size: 15px; color: var(--muted); line-height: 1.65 }
+dialog .eyebrow { font-size: 11px; letter-spacing: .18em }
+dialog .primary { padding-inline: 22px; width: 100%; font-size: 12px; min-height: 52px }
+dialog .underlined, .item-total button {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin: 22px auto 0;
+  display: block;
+}
+dialog .underlined:hover, .item-total button:hover { color: var(--gold) }
+.empty { margin: auto; padding: 36px var(--pad) 82px; text-align: center }
+.empty > svg { margin: auto; width: 40px; height: 40px; stroke-width: 1; color: var(--gold) }
+.empty h3 { margin: 25px 0 12px; font-size: 36px }
+.empty .primary, .no-results .text-link { margin-top: 26px }
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 0;
+  margin: 12px 0 34px;
+  border-bottom: 1px solid var(--muted);
+}
+.search-field input { flex: 1; width: 0; border: none; background: none; padding: 0; outline: none }
+.search-field:focus-within { border-color: var(--brown) }
+.search-field input::placeholder { color: var(--muted) }
+.no-results { padding-top: 18px }
+.list-item, .result, .bag-item { display: flex; align-items: center; gap: 18px }
+.list-item, .bag-item { padding-block: 20px; border-bottom: 1px solid var(--line) }
+.result { text-align: left; flex: 1 }
+.result > svg { margin-left: auto }
+.result:hover h3 { color: var(--gold) }
+.result img, .bag-item img { width: 84px; border-radius: 2px; flex-shrink: 0 }
+.result p:not(.eyebrow), .bag-item p:not(.eyebrow) { font-size: 13px; margin: 5px 0 }
+.result span, .item-total { font-size: 14px; font-weight: 500 }
+.list-item .favorite { flex-shrink: 0 }
+.list-item:last-child { border-bottom: none }
+/* Fragrance details */
+.product-modal {
+  max-height: 92dvh;
+  width: min(900px, 92vw);
+  margin: auto;
+  border-radius: 3px;
+}
+.product-modal[open] { animation: appear .25s ease }
+.product-modal .panel-head { height: 0; padding: 0; border: none; align-items: start }
+.product-modal .panel-head button { border-radius: 50%; background: var(--cream); margin: 12px }
+.product-modal .panel-head .close { margin-left: auto }
+.detail { display: grid; grid-template-columns: 47% 1fr }
+.detail-image { width: 100%; height: 100%; object-fit: cover }
+.detail-copy { align-self: center; padding: 60px 44px 44px }
+.detail-copy h2 { font-size: 64px; margin: 9px 0 }
+.size-price { display: flex; align-items: center; font-weight: 500; font-size: 18px; margin-bottom: 19px }
+.size-price span { font-size: 14px; color: var(--muted); font-weight: 400; padding-left: 16px; margin-left: 16px; border-left: 1px solid var(--line) }
+.detail dl { margin: 22px 0 28px; font-size: 14px }
+.detail dl div { display: flex; padding-block: 9px; border-bottom: 1px solid var(--line) }
+.detail dt { color: var(--muted); width: 40% }
+.detail-actions { display: flex; gap: 12px; margin-top: 15px }
+.detail-actions .favorite { flex-shrink: 0; border: 1px solid var(--line); width: 52px; height: 52px }
+/* Bag */
+.bag { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 35px }
+.item-total { margin-left: auto; text-align: right; display: grid; align-content: space-between; padding-block: 5px; align-self: stretch }
+.item-total button { font-size: 12px; color: var(--muted); font-weight: 400 }
+.quantity { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; border: 1px solid var(--line); margin-top: 4px }
+.quantity button { padding: 9px }
+.quantity span { min-width: 1.5em; text-align: center }
+.bag-end > div { display: flex; justify-content: space-between; font-size: 18px; font-weight: 500; margin-bottom: 23px }
+.demo-note { margin-block: 14px; padding: 18px; background: #f0e7db }
+/* Menu and finder */
+.menu-choices { font: 500 28px var(--serif) }
+.option {
+  padding: 22px 0;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.option:hover { color: var(--gold) }
+.finder { padding-top: 42px; text-align: center }
+.finder h3 { font-size: 40px; margin: 18px auto; max-width: 310px }
+.finder img { width: 46%; margin: 20px auto }
+.finder .primary { margin-top: 26px }
+.finder .underlined { margin-top: 26px }
+@media (max-width: 840px) {
+  .detail-copy { padding-inline: 26px }
+  .detail-image { object-fit: contain; align-self: center; height: auto }
+}
+@media (max-width: 700px) {
+  .panel-head { padding-block: 16px }
+  .panel-head h2 { font-size: 33px }
+  .product-modal { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0 }
+  .detail { grid-template-columns: auto }
+  .detail-image { height: clamp(270px, 42dvh, 409px); object-fit: cover; object-position: center 47%; max-width: min(100%, 47dvh); margin: auto }
+  .detail-copy { padding: 25px var(--pad) 38px }
+  .detail-copy h2 { font-size: 48px }
+  .detail dl { margin: 15px 0 20px }
+  .detail dl div { padding-block: 7px }
+  .size-price { margin-bottom: 12px }
+  .bag-item, .list-item, .result { gap: 12px }
+  .product-modal .panel-head button { margin: 9px }
+  .product-modal .panel-head .close { margin-left: auto }
+  .result img, .bag-item img { width: 74px }
+  .item-total { font-size: 13px }
+}
+@media (max-width: 370px) {
+  dialog { --pad: 16px }
+  .bag-item { gap: 9px }
+  .bag-item img { width: 64px }
+  .quantity { gap: 1px }
+}
